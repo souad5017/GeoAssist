@@ -22,10 +22,28 @@ const user = mongoose.Schema({
         enum: ["client", "technicien"],
         required: true,
     },
+    disponible: {
+        type: Boolean,
+        default: false,
+    },
+
+    localisation: {
+        type: {
+            type: String,
+            enum: ["Point"],
+        },
+        coordinates: {
+            type: [Number],
+        },
+    },
+
+    positionMajLe: {
+        type: Date,
+    },
 
 }, {
-        timestamps: true,
-    }
+    timestamps: true,
+}
 )
 
-export default mongoose.model("Uesr" , user)
+export default mongoose.model("Uesr", user)
