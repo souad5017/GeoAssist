@@ -1,0 +1,10 @@
+
+
+export const authorize = (...role) => {
+    return (req, res, next) => {
+        if (!role.inclode(req.user.role)) {
+            return res.status(403).json({ message: "Access forbidden" })
+        }
+        next();
+    }
+}
