@@ -8,8 +8,12 @@ function App() {
       <Routes>
         <Route path="/login" element={<Login />} />
 
-        <Route element={<ProtectedRoute />} >
-          <Route path="/dashboard" element={<h1>Dashboard</h1>} />
+        <Route element={<ProtectedRoute role={["client"]} />} >
+          <Route path="/client" element={<h1>client Dashboard</h1>} />
+        </Route>
+
+        <Route element={<ProtectedRoute role={["technicien"]} />} >
+          <Route path="/technicien" element={<h1>technicien Dashboard</h1>} />
         </Route>
 
       </Routes>
