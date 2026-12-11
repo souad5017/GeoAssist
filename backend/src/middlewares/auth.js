@@ -1,16 +1,14 @@
 import jwt from "jsonwebtoken"
+import { UnauthorizedError } from "../utils/errors.js";
 
 export const authenticate = (req, res, next) => {
     try {
         const authHeader = req.headers.authorization;
 
         // console.log(req.headers.authorization);
-        
+
         if (!authHeader || !authHeader.startsWith("Bearer ")) {
-            return res.status(401).json({
-                success: false,
-                message: "Authentication required"
-            })
+            throw new UnauthorizedError()
         }
 
         const token = authHeader.split(" ")[1]
@@ -18,9 +16,7 @@ export const authenticate = (req, res, next) => {
         req.user = user
 
         next()
-    }catch(err){
-        return res.status(401).json({
-            message: "invalide or expired token",
-        })
+    } catch (err) {
+        return next(new UnauthorizedError("Invalid or expired token"));
     }
 }

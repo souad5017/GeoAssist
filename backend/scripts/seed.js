@@ -19,7 +19,7 @@ const seedUser = async () => {
         const hashedPassword = await bcrypt.hash("password", 10);
 
         await User.create({
-            name: "Test Client",
+            nom: "Test Client",
             email: "client@geoassist.com",
             password: hashedPassword,
             role: "client",

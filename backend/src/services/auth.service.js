@@ -5,11 +5,11 @@ import jwt from 'jsonwebtoken'
 export const loginService = async (email, password) => {
     const user = await User.findOne({ email }).select("+password")
     if (!user) {
-        throw new Error("invalid email")
+        throw new UnauthorizedError("invalid email")
     }
     const passwordValid = await bcrypt.compare(password, user.password)
     if (!passwordValid) {
-        throw new Error("invalid password")
+        throw new UnauthorizedError("Invalid email or password");
     }
 
     const token = jwt.sign(
@@ -19,7 +19,7 @@ export const loginService = async (email, password) => {
         },
         process.env.JWT_SECRET,
         {
-            expiresIn:"1d"
+            expiresIn: "1d"
         }
     )
 
