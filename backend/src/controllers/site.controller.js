@@ -1,4 +1,4 @@
-import { createSite, getSites } from "../services/site.service.js"
+import { createSite, getSites, updateSite } from "../services/site.service.js"
 
 export async function getSitesController(req, res, next) {
     try{
@@ -26,5 +26,21 @@ export async function createSiteController(req , res , next) {
         })
     }catch(err){
         next(err)
+    }
+}
+
+export async function updateSiteController(req, res, next) {
+    try {
+        const userId = req.user.id;
+        const { id } = req.params;
+        const data = req.body;
+
+        const site = await updateSite(id, userId, data);
+
+        res.status(200).json({
+            site
+        });
+    } catch (err) {
+        next(err);
     }
 }
