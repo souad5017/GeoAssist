@@ -46,4 +46,4 @@ const user = mongoose.Schema({
 }
 )
 
-export default mongoose.model("Uesr", user)
+export default mongoose.model("User", user)
