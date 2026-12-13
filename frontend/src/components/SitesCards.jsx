@@ -1,7 +1,6 @@
 
+export default function SitesCards({ data, setSiteToEdit, setShowForm }) {
 
-
-export default function SiteCard({ data }) {
 
     return (
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -32,6 +31,15 @@ export default function SiteCard({ data }) {
                         <br />
                         Longitude : {site.localisation.coordinates[0]}
                     </div>
+                    <button
+                        onClick={() => {
+                            setSiteToEdit(site);
+                            setShowForm(true);
+                        }}
+                        className="mt-4 rounded-lg bg-orange-500 px-4 py-2 text-white hover:bg-orange-600"
+                    >
+                        Modifier
+                    </button>
                 </div>
             ))}
         </div>

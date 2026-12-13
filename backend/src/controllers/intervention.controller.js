@@ -4,8 +4,10 @@ import { createIntervention, getInterventionById, getInterventions, getNearbyInt
 export async function getInterventionsController(req, res, next) {
   try {
     const { id, role } = req.user
-    const filter = res.query
+    const filter = req.query
 
+    // console.log(filter);
+    
     const interventions = await getInterventions(id, role, filter)
 
     res.status(200).json({ interventions })
