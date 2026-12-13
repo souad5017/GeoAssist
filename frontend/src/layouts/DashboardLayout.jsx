@@ -11,6 +11,7 @@ export default function DashboardLayout() {
         { label: "Dashboard", path: "/client" },
         { label: "Mes sites", path: "/client/sites" },
         { label: "Interventions", path: "/client/interventions" },
+        { label: "Signaler une panne", path: "/client/signaler" },
     ] : [
         { label: "Dashboard", path: "/technicien" },
         { label: "Interventions proches", path: "/technicien/proches" },

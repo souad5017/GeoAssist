@@ -3,6 +3,8 @@ import Login from './pages/Login'
 import ProtectedRoute from './components/ProtectedRoute'
 import DashboardLayout from './layouts/DashboardLayout'
 import MesSites from './pages/client/MesSites'
+import SignalerPanne from "./pages/client/SignalerPanne";
+import MesInterventions from "./pages/client/MesInterventions";
 
 function App() {
   return (
@@ -14,7 +16,8 @@ function App() {
           <Route path="/client" element={<DashboardLayout />}>
             <Route index element={<h1>Client Dashboard</h1>} />
             <Route path="sites" element={<MesSites />} />
-            <Route path="interventions" element={<h1>Mes Interventions</h1>} />
+            <Route path="interventions" element={<MesInterventions />} />
+            <Route path="signaler" element={<SignalerPanne />} />
           </Route>
         </Route>
 
