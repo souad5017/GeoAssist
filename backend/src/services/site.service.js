@@ -3,7 +3,7 @@ import Site from "../models/Site.js"
 import { NotFoundError } from "../utils/errors.js";
 
 export const getSites = async (clientId) => {
-    const sites = await Site.find({ client: clientId }).sort({ nom: 1 })
+    const sites = await Site.find({ client: clientId }).sort({ nom: 1 }).populate("secteur", "libelle");
 
     return sites
 }
