@@ -8,7 +8,7 @@ const seedUser = async () => {
         await mongoose.connect(process.env.MONGO_URI);
 
         const existingUser = await User.findOne({
-            email: "client@geoassist.com",
+            email: "technicien@gmail.com",
         });
 
         if (existingUser) {
@@ -20,9 +20,15 @@ const seedUser = async () => {
 
         await User.create({
             nom: "Test Client",
-            email: "client@geoassist.com",
+            email: "technicien@geoassist.com",
             password: hashedPassword,
-            role: "client",
+            role: "technicien",
+            disponible: true,
+            localisation: {
+                type: "Point",
+                coordinates: [-2.9273164, 35.1778755]
+            },
+            positionMajLe: new Date()
         });
 
         console.log("Test user created successfully");

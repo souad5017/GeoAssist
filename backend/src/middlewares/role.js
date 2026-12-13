@@ -1,3 +1,4 @@
+import { ForbiddenError } from "../utils/errors.js";
 
 
 export const authorize = (...role) => {

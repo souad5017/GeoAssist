@@ -1,12 +1,14 @@
 import express from 'express'
 import { authenticate } from '../middlewares/auth.js'
-import { createInterventionController, getInterventionsController } from '../controllers/intervention.controller.js'
-
+import { createInterventionController, getInterventionByIdController, getInterventionsController, getNearbyInterventionsController } from '../controllers/intervention.controller.js'
+import { authorize } from '../middlewares/role.js'
+import {  takeInterventionController} from "../controllers/intervention.controller.js";
 
 const router = express.Router()
 
-router.get('/' , authenticate ,getInterventionsController )
-router.post('/' , authenticate ,createInterventionController )
-
-
+router.get('/', authenticate, getInterventionsController)
+router.post('/', authenticate, createInterventionController)
+router.get("/proches", authenticate, authorize("technicien"), getNearbyInterventionsController);
+router.get("/:id", authenticate, getInterventionByIdController);
+router.patch( "/:id/prise-en-charge", authenticate, authorize("technicien"), takeInterventionController);
 export default router 
