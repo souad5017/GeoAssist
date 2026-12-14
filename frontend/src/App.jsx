@@ -5,6 +5,9 @@ import DashboardLayout from './layouts/DashboardLayout'
 import MesSites from './pages/client/MesSites'
 import SignalerPanne from "./pages/client/SignalerPanne";
 import MesInterventions from "./pages/client/MesInterventions";
+import InterventionDetail from './pages/client/InterventionDetail'
+import MesMissions from "./pages/technicien/MesMissions";
+import InterventionsProches from "./pages/technicien/InterventionsProches";
 
 function App() {
   return (
@@ -17,6 +20,7 @@ function App() {
             <Route index element={<h1>Client Dashboard</h1>} />
             <Route path="sites" element={<MesSites />} />
             <Route path="interventions" element={<MesInterventions />} />
+            <Route path="interventions/:id" element={<InterventionDetail />} />
             <Route path="signaler" element={<SignalerPanne />} />
           </Route>
         </Route>
@@ -27,14 +31,9 @@ function App() {
               index
               element={<h1>Technicien Dashboard</h1>}
             />
-            <Route
-              path="proches"
-              element={<h1>Interventions Proches</h1>}
-            />
-            <Route
-              path="missions"
-              element={<h1>Mes Missions</h1>}
-            />
+            <Route path="proches" element={<InterventionsProches />} />
+            <Route path="missions" element={<MesMissions />} />
+            <Route path="missions/:id" element={<InterventionDetail />}/>
           </Route>
         </Route>
 

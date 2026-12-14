@@ -76,10 +76,12 @@ export const takeInterventionController = async (req, res, next) => {
   try {
     const { id } = req.params;
     const technicienId = req.user.id;
+    const { rayon } = req.body;
 
     const intervention = await takeIntervention(
       id,
-      technicienId
+      technicienId , 
+      rayon 
     );
 
     res.status(200).json({

@@ -72,7 +72,7 @@ export const createIntervention = async (clientId, data) => {
 
 export const getNearbyInterventions = async (technicienId, rayon) => {
 
-    console.log(typeof (rayon));
+    console.log(typeof (rayon) , rayon);
 
     if (!isFinite(rayon) || rayon < 0.1 || rayon > 50) {
         throw new BadRequestError("Le rayon doit être entre 0.1 et 50 km");
@@ -186,6 +186,8 @@ export const getInterventionById = async (id, userId, role) => {
 
 
 export const takeIntervention = async (interventionId, technicienId, rayon) => {
+
+        console.log("TAKE INTERVENTION:", typeof rayon, rayon);
 
 
     if (!isFinite(rayon) || rayon < 0.1 || rayon > 50) {
